@@ -40,4 +40,18 @@ public static string getConnectionString(RDPSession session, String authString,s
      return invitation.ConnectionString;
 }
 ````
-
+5. To end the connection, call the function Disconnect.
+````
+public static void Disconnect(RDPSession session)
+{
+     try
+     {
+         session.Close();
+     }
+     catch (Exception Ex)
+     {
+       // MessageBox.Show("Error Connecting", "Error connecting to remote desktop " + " Error:  " + Ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+         Console.WriteLine("error disconnecting"+Ex);
+      }
+}
+````
