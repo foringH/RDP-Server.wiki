@@ -1,5 +1,4 @@
 # Using SharePC
-## How to Use SharePC
 
 1. Add the 'SharePC' class file to the project.
 2. Create an instance of the SharePC.
