@@ -32,4 +32,12 @@ public String getInvitationString()
         
 }
 ````
+````
+public static string getConnectionString(RDPSession session, String authString,string group, string password, int clientLimit)
+{
+     IRDPSRAPIInvitation invitation = session.Invitations.CreateInvitation (authString, group, password, clientLimit);
+     
+     return invitation.ConnectionString;
+}
+````
 
