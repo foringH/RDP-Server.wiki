@@ -55,9 +55,9 @@ private string connectionString(RDPSession session, String authString,string gro
      return invitation.ConnectionString;
 }
 ````
-7. To end the connection, call the function Disconnect.
+7. To end the connection, call the function disconnect.
 ````
-public static void disconnect()
+public void disconnect()
 {
      try
      {
