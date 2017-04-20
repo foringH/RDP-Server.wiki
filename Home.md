@@ -1,11 +1,15 @@
 # Using SharePC
 
 1. Add the 'SharePC' class file to the project.
-2. Create an instance of the SharePC.
+2. Add reference 'rdpcomapi 1.0 Type Library' from the COM tab of the reference option & add the following line in the beginning :
+````
+using RDPCOMAPILib;
+````
+3. Create an instance of the SharePC.
 ````
 SharePC pc = new SharePC();
 ````
-3. To start sharing call the function shareControl.
+4. To start sharing call the function shareControl.
 ````
  pc.shareControl();
 ````
@@ -13,19 +17,30 @@ SharePC pc = new SharePC();
 public void shareControl()
 {
     createSession();
-    Connect(currentSession);
+    ConnectWithControl();
            
 }
 ````
-4. To get the connection string call the function getInvitationString. The number specifies the maximum number of connection allowed.
+5. To start Sharing view,call the function shareView.
 ````
- String temp = pc.getInvitationString();
+pc.shareView();
+````
+````
+public void shareView()
+{
+    createSession();
+    connectWithView();
+}
+````
+6. To get the connection string call the function getInvitationString. The argument takes the number that specifies the maximum number of connection allowed.
+````
+ String temp = pc.getInvitationString(16);
  Console.WriteLine("in main: \n"+temp);
 ````
 ````
-public String getInvitationString()
+public String getInvitationString(int clientLimit)
 {
-     String invitationString = getConnectionString(currentSession,"Test", "Group", "", 16);
+     String invitationString = connectionString(currentSession,"Test", "Group", "", clientLimit);
      Console.WriteLine("the invitation string: \n" + invitationString);
 
      return invitationString;
@@ -33,20 +48,20 @@ public String getInvitationString()
 }
 ````
 ````
-public static string getConnectionString(RDPSession session, String authString,string group, string password, int clientLimit)
+private string connectionString(RDPSession session, String authString,string group, string password, int clientLimit)
 {
      IRDPSRAPIInvitation invitation = session.Invitations.CreateInvitation (authString, group, password, clientLimit);
      
      return invitation.ConnectionString;
 }
 ````
-5. To end the connection, call the function Disconnect.
+7. To end the connection, call the function Disconnect.
 ````
-public static void Disconnect(RDPSession session)
+public static void disconnect()
 {
      try
      {
-         session.Close();
+         currentSession.Close();
      }
      catch (Exception Ex)
      {
