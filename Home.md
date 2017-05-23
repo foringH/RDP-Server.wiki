@@ -32,7 +32,7 @@ public void shareView()
     connectWithView();
 }
 ````
-6. To get the connection string call the function getInvitationString. The argument takes the number that specifies the maximum number of connection allowed.
+6. To get the connection string call the function getInvitationString. The argument takes the number that specifies the maximum number of connections allowed. Inside it, connectionString method is called. It takes five arguments. currentSession is the RdpSession member defined in the SharePc class."Test","Group" & "" are respectively authentication string,group name string & password string.
 ````
  String temp = pc.getInvitationString(16);
  Console.WriteLine("in main: \n"+temp);
@@ -40,26 +40,21 @@ public void shareView()
 ````
 public String getInvitationString(int clientLimit)
 {
-     String invitationString = connectionString(currentSession,"Test", "Group", "", clientLimit);
+
+     String invitationString = connectionString(currentSession,"Test", "Group", "", clientLimit); 
+
      Console.WriteLine("the invitation string: \n" + invitationString);
 
      return invitationString;
         
 }
 ````
-````
-private string connectionString(RDPSession session, String authString,string group, string password, int clientLimit)
-{
-     IRDPSRAPIInvitation invitation = session.Invitations.CreateInvitation (authString, group, password, clientLimit);
-     
-     return invitation.ConnectionString;
-}
-````
-7. To share control for certain users & just share view with others. Call shareControl method & get the invitation string for it. Then again call the shareView method & get another invitation string for it.
+7. To share control for certain users & just share view with others. Call shareView method & get the invitation string for it. Then again call the shareControl method & get another invitation string for it.
 ````
 pc.shareView();
 String viewInvitation = pc.getInvitationString(16);  
 Console.WriteLine("for view:\n"+viewInvitation);
+
 pc.shareControl();
 String controlInvitation = pc.getInvitationString(16);
 Console.WriteLine("for control:\n"+controlInvitation);
