@@ -55,7 +55,16 @@ private string connectionString(RDPSession session, String authString,string gro
      return invitation.ConnectionString;
 }
 ````
-7. To end the connection, call the function disconnect.
+7. To share control for certain users & just share view with others. Call shareControl method & get the invitation string for it. Then again call the shareView method & get another invitation string for it.
+````
+pc.shareView();
+String viewInvitation = pc.getInvitationString(16);  
+Console.WriteLine("for view:\n"+viewInvitation);
+pc.shareControl();
+String controlInvitation = pc.getInvitationString(16);
+Console.WriteLine("for control:\n"+controlInvitation);
+````
+8. To end the connection, call the function disconnect. In case,you've shared both control & view,calling this function from server's end,stops both.
 ````
 public void disconnect()
 {
