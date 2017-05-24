@@ -37,6 +37,6 @@ There are two types of invitations you can make. One is open for all and another
 ````
 ### Protected invitation
 ````
-    String temp = pc.getUnprotectedInvitationString(16, password );
+    String temp = pc.getUnprotectedInvitationString(16, "password" );
 ````
 So, your client must know both the invitation string and password to connect to your pc.
