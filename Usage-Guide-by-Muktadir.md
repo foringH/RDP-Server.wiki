@@ -25,7 +25,8 @@ using RDPCOMAPILib;
 
     pc.disconnect();
 
-## Maximum number of clients and authentication
+## Maximum number of clients, authentication, and invitation string.
+
 To get the connection string call the function getInvitationString. The first argument takes the number that specifies the maximum number of connections allowed. 
 
 There are two types of invitations you can make. One is open for all and another would be username and password protected.
