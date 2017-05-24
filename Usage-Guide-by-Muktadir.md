@@ -26,16 +26,16 @@ using RDPCOMAPILib;
     pc.disconnect();
 
 ## Maximum number of clients and authentication
-To get the connection string call the function getInvitationString. The argument takes the number that specifies the maximum number of connections allowed. Inside it, connectionString method is called. It takes five arguments. currentSession is the RdpSession member defined in the SharePc class."Test","Group" & "" are respectively authentication string,group name string & password string.
+To get the connection string call the function getInvitationString. The first argument takes the number that specifies the maximum number of connections allowed. 
 
-    String temp = pc.getInvitationString(16);
-    Console.WriteLine("in main: \n"+temp);
-    public String getInvitationString(int clientLimit)
-    {
+There are two types of invitations you can make. One is open for all and another would be username and password protected.
 
-         String invitationString = connectionString(currentSession,"Test", "Group", "", clientLimit); 
+### Unprotected invitation
 
-         Console.WriteLine("the invitation string: \n" + invitationString);
+    String temp = pc.getUnprotectedInvitationString(16);
 
-         return invitationString;
-    }
+### Protected invitation
+
+    String temp = pc.getUnprotectedInvitationString(16, userName, password );
+
+So, your client must know both the invitation string, and username and password to connect to your pc.
