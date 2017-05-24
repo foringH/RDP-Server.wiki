@@ -14,11 +14,11 @@ using RDPCOMAPILib;
 
 ````
     pc.shareView();`
-    String viewInvitation = pc.getInvitationString(16);  // this invitation is for viewers only`
+    String viewInvitation = pc.getInvitationStringUnprotected(16);  // this invitation is for viewers only
     Console.WriteLine("for view:\n"+viewInvitation);`
 
     pc.shareControl();
-    String controlInvitation = pc.getInvitationString(16); // this invitation allows both viewing and control
+    String controlInvitation = pc.getInvitationStringUnprotected(16);//this invitation allows both viewing and control
     Console.WriteLine("for control:\n"+controlInvitation);
 ````
 3. To end the connection, call the function disconnect. In case,you've shared both control & view,calling this function from server's end,stops both.
