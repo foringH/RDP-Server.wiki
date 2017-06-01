@@ -49,11 +49,13 @@ public String getInvitationString(int clientLimit)
         
 }
 ````
-7. To share control for certain users & just share view with others. Call shareView method & get the invitation string for it. Then again call the shareControl method & get another invitation string for it.
+7. You can not use both The shareControl & shareView at the same time. You must disconnect the previous connection & call them separately. For example: Call shareView method & get the invitation string for it. Then disconnect it & call the shareControl method & get another invitation string for it.
 ````
 pc.shareView();
 String viewInvitation = pc.getInvitationString(16);  
 Console.WriteLine("for view:\n"+viewInvitation);
+
+pc.disconnect();
 
 pc.shareControl();
 String controlInvitation = pc.getInvitationString(16);
