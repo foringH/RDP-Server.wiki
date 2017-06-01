@@ -10,18 +10,20 @@ using RDPCOMAPILib;
 
     SharePC pc = new SharePC();`
 
-2. To share view with certain users call shareView method & get the invitation string for it. Clients won't be able to control your pc. If you want to share control, you need to call shareControl instead and get another invitation string. shareControl method allows view to controller client by default.
+2. To share view with certain users call shareView method & get the invitation string for it. Clients won't be able to control your pc. If you want to share control, you need to call shareControl instead and get another invitation string. shareControl method allows view to controller client by default. 
 
 ````
-    pc.shareView();`
+    pc.shareView();
     String viewInvitation = pc.getUnprotectedInvitationString(16);  // this invitation is for viewers only
-    Console.WriteLine("for view:\n"+viewInvitation);`
-
+    Console.WriteLine("for view:\n"+viewInvitation);
+    
+    pc.disconnect();
+    
     pc.shareControl();
     String controlInvitation = pc.getUnprotectedInvitationString(16);//this invitation allows both viewing and control
     Console.WriteLine("for control:\n"+controlInvitation);
 ````
-3. To end the connection, call the function disconnect. In case,you've shared both control & view,calling this function from server's end,stops both.
+3. To end the connection, call the function disconnect. You must disconnect the previous connection before calling the shareControl or shareView again.Otherwise,it'd throw SessionExistsException.
 ````
     pc.disconnect();
 ````
